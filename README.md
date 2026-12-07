@@ -6,7 +6,9 @@ I'm building CardSmith because organizing a large collection of trading cards sh
 
 The idea is pretty simple. Take pictures of your cards, even entire binder pages, and let the software do as much of the work as possible. You should be able to go through the results, fix anything it got wrong and get on with your day.
 
-CardSmith is still in development. I'm testing it on real collections, and there's plenty of work left before I'm comfortable calling it a finished product. This is the public page where I'm sharing the progress, not a download for the application or its source code.
+CardSmith is in active development, with an initial Windows beta now the immediate priority. I'm testing it on real collections and getting it ready for people outside the development environment to try. This is the public project page; the application source remains private.
+
+**Project update — December 7, 2026:** I'm working toward an initial public Windows beta, targeting December 11, 2026. That's a development target, not a guaranteed release date. There is no public application download yet. I'll announce the download here once the build is ready for distribution.
 
 ## What I'm building it to do
 
@@ -33,15 +35,22 @@ Online research and valuation are separate and optional. Importing a card should
 
 ## What cards will it support?
 
-I'm starting with baseball cards because they're a particularly difficult place to start. The plan is to expand to other sports cards, Pokémon, Yu-Gi-Oh! and Magic: The Gathering as the recognition, reference data and licensing are sorted out. Those are future goals, not categories I'm claiming are ready today.
+Baseball cards are my current real-world testing focus, but CardSmith isn't designed around baseball alone. Finding the physical edges of a card and reading the text on it should work independently of its brand, layout or category. Matching that information to an exact card printing depends on the available reference data.
+
+Other sports cards, Pokémon, Yu-Gi-Oh! and Magic: The Gathering are part of the wider goal. Full recognition and appraisal coverage for those categories has not been established.
 
 ## Where things stand
 
-Bulk importing, local OCR, inventory, cropping, pairing and reporting are already being worked on and exercised. I'm also training and testing local specialist models. If a new model doesn't improve the results, it doesn't get added just for the sake of using AI.
+The current development version already has working components for local image import, OCR, inventory, crop review, pairing and exports. Work is progressing in parallel on physical card detection, reading and identification, inventory, optional appraisal, and customer installation.
 
-One offline test processed 23 real source images into 135 processing records without recorded source or record failures. None of those records had a confirmed ID or a numeric value; they still needed review. The pipeline ran, but that doesn't mean the recognition is where I want it yet.
+Here are some actual development results, rather than promises about what a future download will do:
 
-The biggest priorities right now are getting the crops and identification right on actual collection photos.
+- An earlier offline test processed 23 real source images into 135 processing records without recorded source or record failures. None had a confirmed exact ID or numeric valuation; they still needed review.
+- A more recent individual-card test processed four existing real card crops into four inventory records with saved OCR observations. Reopening and rescanning retained all four record IDs and crop images, reused the cached OCR, and exported all four records. Two identities were provisional and two unresolved; none was independently confirmed. This demonstrates part of the downstream workflow, not automatic cropping accuracy.
+- An experimental physical-card detector improved the number of high-overlap proposals on one reviewed binder page. It is still being evaluated; its suggestions are not proof that automatic cropping is reliable across collections.
+- Recent development changes improve crop review, card-number reading, inventory preservation, appraisal evidence handling and normal-user Windows startup. These changes are not yet included in a new downloadable tester build.
+
+The biggest priorities are reliable cropping and reading on real collection photos, reducing unnecessary manual work, and finishing a usable customer build. The beta will disclose unsupported formats, uncertain results and other limitations rather than pretend everything works.
 
 ## Real CardSmith output
 
@@ -118,10 +127,10 @@ These pictures show where CardSmith has been, not necessarily where it is today.
 | 2 | More accurate front/back pairing, OCR and exact card identification. |
 | 3 | Faster processing with less manual work on large collections. |
 | 4 | Better inventory editing, recovery, exports and installation. |
-| 5 | Get a Windows beta properly tested and expand hardware and platform testing. |
+| 5 | Finish and distribute the initial Windows beta, then expand hardware and platform testing. |
 | 6 | Support more card categories and permitted reference and pricing services. |
 
-My long-term speed target is around 10,000 cards in eight hours on suitable hardware. For accuracy, the minimum goals are at least 90% of representative crop tests reaching 90% overlap and 95% correct exact-printing identification among automatically confirmed cards, with at least 90% coverage. I haven't reached those targets on independent representative tests yet.
+My long-term speed target is around 10,000 cards in eight hours on suitable hardware. I'm measuring crop and identification outcomes card by card, rather than letting a good average hide failed cards. The physical crop target is at least 90% overlap per card. The longer-term identification goals remain at least 95% independently verified correctness among automatically confirmed exact printings and at least 90% automatic coverage. These are development goals, not achieved performance claims. I haven't qualified those targets on independent representative tests yet. The initial beta is about practical usefulness, with uncertain results clearly marked for review.
 
 I'd rather have the app leave a price blank than make up a number. Zero incorrect numeric valuations is the goal.
 
@@ -132,7 +141,7 @@ If you collect, buy or sell cards, I'd like to hear what would actually make thi
 - [Leave feedback or suggest a feature](https://github.com/tiddy-tickler/CardSmith/issues/new)
 - [Follow the project](https://github.com/tiddy-tickler/CardSmith)
 
-Please keep private collection information, credentials, unredacted logs and copyrighted datasets out of public issues. Test builds will be shared separately with approved testers; I don't have a public download or release date to announce yet.
+Please keep private collection information, credentials, unredacted logs and copyrighted datasets out of public issues. Private test builds are shared separately with approved testers. The initial public beta download will be announced here when it passes the necessary release checks; the December 11 target is not a guarantee.
 
 ## Supporting the project
 
